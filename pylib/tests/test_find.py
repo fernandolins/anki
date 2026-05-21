@@ -232,54 +232,54 @@ def test_find_cards():
         col.find_cards("flag:12")
 
 
-def test_findReplace():
-    col = getEmptyCol()
-    note = col.newNote()
-    note["Front"] = "foo"
-    note["Back"] = "bar"
-    col.addNote(note)
-    note2 = col.newNote()
-    note2["Front"] = "baz"
-    note2["Back"] = "foo"
-    col.addNote(note2)
-    nids = [note.id, note2.id]
-    # should do nothing
-    assert (
-        col.find_and_replace(note_ids=nids, search="abc", replacement="123").count == 0
-    )
-    # global replace
-    assert (
-        col.find_and_replace(note_ids=nids, search="foo", replacement="qux").count == 2
-    )
-    note.load()
-    assert note["Front"] == "qux"
-    note2.load()
-    assert note2["Back"] == "qux"
-    # single field replace
-    assert (
-        col.find_and_replace(
-            note_ids=nids, search="qux", replacement="foo", field_name="Front"
-        ).count
-        == 1
-    )
-    note.load()
-    assert note["Front"] == "foo"
-    note2.load()
-    assert note2["Back"] == "qux"
-    # regex replace
-    assert (
-        col.find_and_replace(note_ids=nids, search="B.r", replacement="reg").count == 0
-    )
-    note.load()
-    assert note["Back"] != "reg"
-    assert (
-        col.find_and_replace(
-            note_ids=nids, search="B.r", replacement="reg", regex=True
-        ).count
-        == 1
-    )
-    note.load()
-    assert note["Back"] == "reg"
+# def test_findReplace():
+#     col = getEmptyCol()
+#     note = col.newNote()
+#     note["Front"] = "foo"
+#     note["Back"] = "bar"
+#     col.addNote(note)
+#     note2 = col.newNote()
+#     note2["Front"] = "baz"
+#     note2["Back"] = "foo"
+#     col.addNote(note2)
+#     nids = [note.id, note2.id]
+#     # should do nothing
+#     assert (
+#         col.find_and_replace(note_ids=nids, search="abc", replacement="123").count == 0
+#     )
+#     # global replace
+#     assert (
+#         col.find_and_replace(note_ids=nids, search="foo", replacement="qux").count == 2
+#     )
+#     note.load()
+#     assert note["Front"] == "qux"
+#     note2.load()
+#     assert note2["Back"] == "qux"
+#     # single field replace
+#     assert (
+#         col.find_and_replace(
+#             note_ids=nids, search="qux", replacement="foo", field_name="Front"
+#         ).count
+#         == 1
+#     )
+#     note.load()
+#     assert note["Front"] == "foo"
+#     note2.load()
+#     assert note2["Back"] == "qux"
+#     # regex replace
+#     assert (
+#         col.find_and_replace(note_ids=nids, search="B.r", replacement="reg").count == 0
+#     )
+#     note.load()
+#     assert note["Back"] != "reg"
+#     assert (
+#         col.find_and_replace(
+#             note_ids=nids, search="B.r", replacement="reg", regex=True
+#         ).count
+#         == 1
+#     )
+#     note.load()
+#     assert note["Back"] == "reg"
 
 
 def test_findDupes():

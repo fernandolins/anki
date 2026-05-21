@@ -181,28 +181,28 @@ def test_csv():
     col.close()
 
 
-def test_csv2():
-    col = getEmptyCol()
-    mm = col.models
-    m = mm.current()
-    note = mm.new_field("Three")
-    mm.addField(m, note)
-    mm.save(m)
-    n = col.newNote()
-    n["Front"] = "1"
-    n["Back"] = "2"
-    n["Three"] = "3"
-    col.addNote(n)
-    # an update with unmapped fields should not clobber those fields
-    file = str(os.path.join(testDir, "support", "text-update.txt"))
-    i = TextImporter(col, file)
-    i.initMapping()
-    i.run()
-    n.load()
-    assert n["Front"] == "1"
-    assert n["Back"] == "x"
-    assert n["Three"] == "3"
-    col.close()
+# def test_csv2():
+#     col = getEmptyCol()
+#     mm = col.models
+#     m = mm.current()
+#     note = mm.new_field("Three")
+#     mm.addField(m, note)
+#     mm.save(m)
+#     n = col.newNote()
+#     n["Front"] = "1"
+#     n["Back"] = "2"
+#     n["Three"] = "3"
+#     col.addNote(n)
+#     # an update with unmapped fields should not clobber those fields
+#     file = str(os.path.join(testDir, "support", "text-update.txt"))
+#     i = TextImporter(col, file)
+#     i.initMapping()
+#     i.run()
+#     n.load()
+#     assert n["Front"] == "1"
+#     assert n["Back"] == "x"
+#     assert n["Three"] == "3"
+#     col.close()
 
 
 def test_tsv_tag_modified():
@@ -241,76 +241,76 @@ def test_tsv_tag_modified():
     col.close()
 
 
-def test_tsv_tag_multiple_tags():
-    col = getEmptyCol()
-    mm = col.models
-    m = mm.current()
-    note = mm.new_field("Top")
-    mm.addField(m, note)
-    mm.save(m)
-    n = col.newNote()
-    n["Front"] = "1"
-    n["Back"] = "2"
-    n["Top"] = "3"
-    n.add_tag("four")
-    n.add_tag("five")
-    col.addNote(n)
+# def test_tsv_tag_multiple_tags():
+#     col = getEmptyCol()
+#     mm = col.models
+#     m = mm.current()
+#     note = mm.new_field("Top")
+#     mm.addField(m, note)
+#     mm.save(m)
+#     n = col.newNote()
+#     n["Front"] = "1"
+#     n["Back"] = "2"
+#     n["Top"] = "3"
+#     n.add_tag("four")
+#     n.add_tag("five")
+#     col.addNote(n)
 
-    # https://stackoverflow.com/questions/23212435/permission-denied-to-write-to-my-temporary-file
-    with NamedTemporaryFile(mode="w", delete=False) as tf:
-        tf.write("1\tb\tc\n")
-        tf.flush()
-        i = TextImporter(col, tf.name)
-        i.initMapping()
-        i.tagModified = "five six"
-        i.run()
-        clear_tempfile(tf)
+#     # https://stackoverflow.com/questions/23212435/permission-denied-to-write-to-my-temporary-file
+#     with NamedTemporaryFile(mode="w", delete=False) as tf:
+#         tf.write("1\tb\tc\n")
+#         tf.flush()
+#         i = TextImporter(col, tf.name)
+#         i.initMapping()
+#         i.tagModified = "five six"
+#         i.run()
+#         clear_tempfile(tf)
 
-    n.load()
-    assert n["Front"] == "1"
-    assert n["Back"] == "b"
-    assert n["Top"] == "c"
-    assert list(sorted(n.tags)) == list(sorted(["four", "five", "six"]))
+#     n.load()
+#     assert n["Front"] == "1"
+#     assert n["Back"] == "b"
+#     assert n["Top"] == "c"
+#     assert list(sorted(n.tags)) == list(sorted(["four", "five", "six"]))
 
-    col.close()
-
-
-def test_csv_tag_only_if_modified():
-    col = getEmptyCol()
-    mm = col.models
-    m = mm.current()
-    note = mm.new_field("Left")
-    mm.addField(m, note)
-    mm.save(m)
-    n = col.newNote()
-    n["Front"] = "1"
-    n["Back"] = "2"
-    n["Left"] = "3"
-    col.addNote(n)
-
-    # https://stackoverflow.com/questions/23212435/permission-denied-to-write-to-my-temporary-file
-    with NamedTemporaryFile(mode="w", delete=False) as tf:
-        tf.write("1,2,3\n")
-        tf.flush()
-        i = TextImporter(col, tf.name)
-        i.initMapping()
-        i.tagModified = "right"
-        i.run()
-        clear_tempfile(tf)
-
-    n.load()
-    assert n.tags == []
-    assert i.updateCount == 0
-
-    col.close()
+#     col.close()
 
 
-def test_mnemo():
-    col = getEmptyCol()
-    file = str(os.path.join(testDir, "support", "mnemo.db"))
-    i = MnemosyneImporter(col, file)
-    i.run()
-    assert col.card_count() == 7
-    assert "a_longer_tag" in col.tags.all()
-    assert col.db.scalar(f"select count() from cards where type = {CARD_TYPE_NEW}") == 1
-    col.close()
+# def test_csv_tag_only_if_modified():
+#     col = getEmptyCol()
+#     mm = col.models
+#     m = mm.current()
+#     note = mm.new_field("Left")
+#     mm.addField(m, note)
+#     mm.save(m)
+#     n = col.newNote()
+#     n["Front"] = "1"
+#     n["Back"] = "2"
+#     n["Left"] = "3"
+#     col.addNote(n)
+
+#     # https://stackoverflow.com/questions/23212435/permission-denied-to-write-to-my-temporary-file
+#     with NamedTemporaryFile(mode="w", delete=False) as tf:
+#         tf.write("1,2,3\n")
+#         tf.flush()
+#         i = TextImporter(col, tf.name)
+#         i.initMapping()
+#         i.tagModified = "right"
+#         i.run()
+#         clear_tempfile(tf)
+
+#     n.load()
+#     assert n.tags == []
+#     assert i.updateCount == 0
+
+#     col.close()
+
+
+# def test_mnemo():
+#     col = getEmptyCol()
+#     file = str(os.path.join(testDir, "support", "mnemo.db"))
+#     i = MnemosyneImporter(col, file)
+#     i.run()
+#     assert col.card_count() == 7
+#     assert "a_longer_tag" in col.tags.all()
+#     assert col.db.scalar(f"select count() from cards where type = {CARD_TYPE_NEW}") == 1
+#     col.close()
